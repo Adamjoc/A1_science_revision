@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAIS Science · Stage 6 Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green:      #1B7A4A;
+  --green-dark: #115233;
+  --green-mid:  #22A060;
+  --green-pale: #E6F7EE;
+  --yellow:     #F5C518;
+  --yellow-pale:#FFFBE6;
+  --orange:     #F07D1E;
+  --bg:         #F5FBF7;
+  --white:      #FFFFFF;
+  --text:       #1A2E22;
+  --text-mid:   #3D5C48;
+  --text-light: #7BA890;
+  --card-bdr:   #C2E8D0;
+  --shadow:     0 2px 12px rgba(27,122,74,0.10);
+  --shadow-lg:  0 6px 24px rgba(27,122,74,0.16);
+  --radius:     12px;
+  /* strand colours */
+  --bio:        #C0392B; --bio-pale: #FDEDEC;
+  --chem:       #2471A3; --chem-pale:#EBF5FB;
+  --phys:       #7D3C98; --phys-pale:#F5EEF8;
+  --earth:      #D35400; --earth-pale:#FEF9E7;
+  --tws:        #1B7A4A; --tws-pale: #E6F7EE;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Nunito Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+}
+
+/* ── HEADER ── */
+.hdr {
+  background: var(--green-dark);
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 3px 16px rgba(0,0,0,0.22);
+}
+.hdr-top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 18px 8px;
+  border-bottom: 3px solid var(--yellow);
+}
+.hdr-logo {
+  font-family: 'Nunito', sans-serif; font-weight: 900;
+  font-size: 1.2rem; color: var(--yellow); letter-spacing: -0.01em;
+}
+.hdr-sub { font-size: 0.68rem; color: rgba(255,255,255,0.6); text-align: right; line-height: 1.4; }
+.tab-nav { display: flex; overflow-x: auto; scrollbar-width: none; background: var(--green); }
+.tab-nav::-webkit-scrollbar { display: none; }
+.tab-btn {
+  flex: 0 0 auto; padding: 9px 15px;
+  background: none; border: none; border-bottom: 3px solid transparent;
+  color: rgba(255,255,255,0.6); font-family: 'Nunito', sans-serif;
+  font-size: 0.8rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+  transition: all 0.2s;
+}
+.tab-btn:hover { color: var(--yellow); }
+.tab-btn.active { color: var(--yellow); border-bottom-color: var(--yellow); background: rgba(245,197,24,0.1); }
+
+/* ── PANELS ── */
+.tab-panel { display: none; padding: 18px 16px 80px; max-width: 860px; margin: 0 auto; }
+.tab-panel.active { display: block; }
+
+/* ── SECTION HEADER ── */
+.stitle { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.5rem; color: var(--green-dark); margin-bottom: 3px; }
+.ssub { font-size: 0.8rem; color: var(--text-light); margin-bottom: 18px; }
+
+/* ── BANNER CARD ── */
+.banner {
+  background: linear-gradient(135deg, var(--green), var(--green-mid));
+  border-radius: var(--radius); padding: 16px 18px; margin-bottom: 12px;
+  border-left: 6px solid var(--yellow); position: relative; overflow: hidden;
+}
+.banner::after {
+  content:''; position:absolute; right:-15px; top:-15px;
+  width:90px; height:90px; border-radius:50%;
+  background: rgba(245,197,24,0.15);
+}
+.banner h2 { font-family:'Nunito',sans-serif; font-weight:900; font-size:1.1rem; color:var(--yellow); margin-bottom:4px; }
+.banner p { font-size:0.78rem; color:rgba(255,255,255,0.75); line-height:1.55; }
+.banner .tag { display:inline-block; background:var(--yellow); color:var(--green-dark); font-weight:800; font-size:0.7rem; padding:3px 10px; border-radius:20px; margin-top:8px; }
+
+/* ── INFO CARD ── */
+.icard {
+  background:var(--white); border-radius:var(--radius); padding:16px;
+  margin-bottom:12px; box-shadow:var(--shadow); border-left:4px solid var(--green-mid);
+}
+.icard h3 { font-family:'Nunito',sans-serif; font-weight:900; font-size:1rem; color:var(--green-dark); margin-bottom:8px; }
+.icard p, .icard li { font-size:0.85rem; line-height:1.65; color:var(--text-mid); }
+.icard ul { padding-left:18px; margin-top:5px; }
+.icard li { margin-bottom:4px; }
+
+/* ── TIP ── */
+.tip { background:var(--yellow-pale); border:1px solid rgba(245,197,24,0.5); border-radius:8px; padding:10px 13px; margin-top:10px; font-size:0.81rem; color:var(--text-mid); }
+.tip strong { color:var(--orange); }
+
+/* ── STRAND PILLS ── */
+.pill { display:inline-block; font-size:0.68rem; font-weight:800; padding:3px 9px; border-radius:12px; margin-right:4px; text-transform:uppercase; letter-spacing:0.04em; }
+.p-bio { background:var(--bio-pale); color:var(--bio); }
+.p-chem { background:var(--chem-pale); color:var(--chem); }
+.p-phys { background:var(--phys-pale); color:var(--phys); }
+.p-earth { background:var(--earth-pale); color:var(--earth); }
+.p-tws { background:var(--tws-pale); color:var(--tws); }
+
+/* ── TOPIC ACCORDION ── */
+.tacc { background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:10px; overflow:hidden; }
+.tacc-hdr {
+  padding:13px 16px; display:flex; align-items:center; gap:10px;
+  cursor:pointer; user-select:none; transition:background 0.15s;
+}
+.tacc-hdr:hover { background:var(--bg); }
+.unit-chip { font-family:'Nunito',sans-serif; font-weight:800; font-size:0.72rem; padding:3px 9px; border-radius:6px; color:#fff; white-space:nowrap; }
+.u-bio { background:var(--bio); }
+.u-chem { background:var(--chem); }
+.u-phys { background:var(--phys); }
+.u-earth { background:var(--earth); }
+.u-tws { background:var(--tws); }
+.tacc-name { font-family:'Nunito',sans-serif; font-weight:800; font-size:0.95rem; color:var(--green-dark); flex:1; }
+.tacc-arrow { color:var(--text-light); font-size:1rem; transition:transform 0.25s; }
+.tacc-body { display:none; padding:0 16px 16px; border-top:1px solid var(--bg); }
+.tacc-body.open { display:block; }
+.tacc.open .tacc-arrow { transform:rotate(180deg); }
+
+/* ── KEY POINTS GRID ── */
+.kpg { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+@media(max-width:500px) { .kpg { grid-template-columns:1fr; } }
+.kpi { background:var(--bg); border-radius:8px; padding:10px 12px; font-size:0.82rem; color:var(--text-mid); line-height:1.6; }
+.kpi strong { color:var(--green-dark); display:block; margin-bottom:2px; font-size:0.8rem; font-weight:800; }
+.fact-box { background:var(--green-dark); color:var(--yellow); font-family:'Nunito',sans-serif; font-weight:800; font-size:0.88rem; padding:8px 14px; border-radius:8px; margin:8px 0; text-align:center; }
+.eq-box { background:linear-gradient(90deg,var(--bio-pale),#fff); border-left:3px solid var(--bio); padding:8px 12px; border-radius:0 8px 8px 0; margin:8px 0; font-size:0.83rem; }
+
+/* ── GLOSSARY ── */
+.search-wrap { position:relative; margin-bottom:12px; }
+.search-wrap input {
+  width:100%; padding:10px 14px 10px 38px;
+  border:2px solid var(--card-bdr); border-radius:10px;
+  font-family:'Nunito Sans',sans-serif; font-size:0.88rem;
+  background:var(--white); color:var(--text); transition:border-color 0.2s;
+}
+.search-wrap input:focus { outline:none; border-color:var(--green); }
+.si { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--text-light); }
+.chips { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:12px; }
+.chip { padding:5px 13px; border-radius:20px; border:2px solid var(--card-bdr); background:var(--white); font-family:'Nunito',sans-serif; font-size:0.76rem; font-weight:800; cursor:pointer; color:var(--text-mid); transition:all 0.2s; }
+.chip.active { background:var(--green-dark); border-color:var(--green-dark); color:var(--white); }
+.chip.bio-c.active { background:var(--bio); border-color:var(--bio); }
+.chip.chem-c.active { background:var(--chem); border-color:var(--chem); }
+.chip.phys-c.active { background:var(--phys); border-color:var(--phys); }
+.chip.earth-c.active { background:var(--earth); border-color:var(--earth); }
+.gcount { font-size:0.76rem; color:var(--text-light); margin-bottom:10px; }
+.gitem { background:var(--white); border-radius:10px; padding:12px 14px; box-shadow:0 1px 6px rgba(27,122,74,0.08); display:none; margin-bottom:8px; }
+.gitem.show { display:block; }
+.gterm { font-family:'Nunito',sans-serif; font-weight:900; color:var(--green-dark); font-size:0.9rem; margin-bottom:3px; }
+.gdef { font-size:0.83rem; color:var(--text-mid); line-height:1.6; }
+.gex { font-size:0.77rem; color:var(--text-light); font-style:italic; margin-top:3px; }
+
+/* ── FLASHCARDS ── */
+.deckrow { display:flex; gap:7px; flex-wrap:wrap; margin-bottom:16px; }
+.dbtn { flex:0 0 auto; padding:7px 15px; border-radius:20px; border:2px solid var(--card-bdr); background:var(--white); font-family:'Nunito',sans-serif; font-size:0.78rem; font-weight:800; cursor:pointer; color:var(--text-mid); transition:all 0.2s; white-space:nowrap; }
+.dbtn.active { background:var(--green); border-color:var(--green); color:var(--white); }
+.fc-area { text-align:center; }
+.fc-ctr { font-size:0.8rem; color:var(--text-light); margin-bottom:8px; }
+.fc-ctr span { font-weight:800; color:var(--green); }
+.pbar { background:var(--card-bdr); border-radius:4px; height:6px; margin-bottom:16px; overflow:hidden; }
+.pfill { height:100%; border-radius:4px; background:linear-gradient(90deg,var(--green),var(--green-mid)); transition:width 0.4s; }
+.fc-scene { perspective:1000px; width:100%; max-width:500px; height:230px; margin:0 auto 16px; cursor:pointer; }
+.fc-in { width:100%; height:100%; transform-style:preserve-3d; transition:transform 0.5s cubic-bezier(.4,0,.2,1); position:relative; }
+.fc-in.flipped { transform:rotateY(180deg); }
+.fc-face { position:absolute; inset:0; border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:22px; backface-visibility:hidden; -webkit-backface-visibility:hidden; box-shadow:var(--shadow-lg); }
+.fc-fr { background:linear-gradient(135deg,var(--green-dark),var(--green)); }
+.fc-bk { background:var(--white); border:3px solid var(--yellow); transform:rotateY(180deg); }
+.fc-hint { font-size:0.68rem; color:rgba(255,255,255,0.45); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:10px; font-family:'Nunito',sans-serif; }
+.fc-q { font-family:'Nunito',sans-serif; font-weight:900; font-size:1.15rem; color:var(--yellow); text-align:center; line-height:1.4; }
+.fc-tag { font-size:0.68rem; color:rgba(255,255,255,0.3); margin-top:10px; }
+.fc-aterm { font-family:'Nunito',sans-serif; font-weight:900; font-size:0.95rem; color:var(--green); margin-bottom:7px; }
+.fc-abody { font-size:0.85rem; color:var(--text-mid); text-align:center; line-height:1.6; }
+.fc-aex { font-size:0.74rem; color:var(--text-light); font-style:italic; margin-top:8px; border-top:1px solid var(--bg); padding-top:6px; width:100%; text-align:center; }
+.fc-nav { display:flex; align-items:center; justify-content:center; gap:12px; margin-bottom:10px; }
+.fcbtn { background:var(--green); color:#fff; border:none; border-radius:10px; padding:10px 20px; font-family:'Nunito',sans-serif; font-size:0.85rem; font-weight:800; cursor:pointer; transition:background 0.2s; }
+.fcbtn:hover { background:var(--green-mid); }
+.fcbtn:disabled { background:var(--card-bdr); color:var(--text-light); cursor:not-allowed; }
+.fcbtn.shuf { background:var(--yellow); color:var(--green-dark); }
+.conf-row { display:flex; gap:8px; justify-content:center; margin-top:6px; }
+.cbtn { padding:8px 16px; border:none; border-radius:20px; font-family:'Nunito',sans-serif; font-size:0.78rem; font-weight:800; cursor:pointer; }
+.c-again { background:#FDECEA; color:#C0392B; }
+.c-ok { background:#FEF9E7; color:#D68910; }
+.c-got { background:#EAFAF1; color:#1B7A4A; }
+
+/* ── PRACTICE ── */
+.ptabs { display:flex; gap:7px; overflow-x:auto; scrollbar-width:none; margin-bottom:16px; }
+.ptabs::-webkit-scrollbar { display:none; }
+.ptbtn { flex:0 0 auto; padding:7px 15px; border-radius:20px; border:2px solid var(--card-bdr); background:var(--white); font-family:'Nunito',sans-serif; font-size:0.77rem; font-weight:800; cursor:pointer; color:var(--text-mid); transition:all 0.2s; white-space:nowrap; }
+.ptbtn.active { background:var(--green-dark); border-color:var(--green-dark); color:var(--white); }
+.ppanel { display:none; }
+.ppanel.active { display:block; }
+
+.stim { background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:14px; overflow:hidden; }
+.stim-hdr { background:var(--green-dark); color:var(--white); padding:9px 14px; display:flex; align-items:center; justify-content:space-between; font-size:0.78rem; }
+.stim-hdr strong { color:var(--yellow); font-size:0.84rem; font-family:'Nunito',sans-serif; font-weight:900; }
+.stim-body { padding:14px; font-size:0.84rem; line-height:1.75; color:var(--text); }
+.stim-body p { margin-bottom:8px; }
+.stim-body table { width:100%; border-collapse:collapse; font-size:0.8rem; margin:8px 0; }
+.stim-body th { background:var(--green-dark); color:#fff; padding:6px 10px; text-align:left; font-family:'Nunito',sans-serif; font-weight:800; }
+.stim-body td { padding:6px 10px; border-bottom:1px solid var(--card-bdr); }
+.stim-body tr:nth-child(even) td { background:var(--bg); }
+
+.qblock { background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); margin-bottom:12px; overflow:hidden; }
+.qhdr { background:var(--bg); border-bottom:1px solid var(--card-bdr); padding:9px 14px; display:flex; align-items:center; justify-content:space-between; }
+.qnum { font-family:'Nunito',sans-serif; font-weight:900; color:var(--green-dark); font-size:0.85rem; }
+.qmarks { background:var(--green-dark); color:var(--white); font-family:'Nunito',sans-serif; font-size:0.7rem; font-weight:800; padding:2px 8px; border-radius:10px; }
+.qbody { padding:13px 14px; }
+.qbody p { font-size:0.85rem; color:var(--text); line-height:1.65; margin-bottom:9px; }
+.anslines {
+  min-height:55px; background:var(--bg); border-radius:8px; padding:8px 12px;
+  font-size:0.8rem; color:var(--text-light); font-style:italic; margin-bottom:8px;
+  background-image:repeating-linear-gradient(transparent,transparent 27px,var(--card-bdr) 27px,var(--card-bdr) 28px);
+  line-height:2.1;
+}
+.msbtn { width:100%; background:none; border:2px solid var(--green); color:var(--green); border-radius:10px; padding:8px; font-family:'Nunito',sans-serif; font-size:0.82rem; font-weight:800; cursor:pointer; transition:all 0.2s; margin-top:4px; }
+.msbtn:hover { background:var(--green); color:#fff; }
+.msbox { display:none; background:var(--green-pale); border-left:4px solid #27AE60; border-radius:0 8px 8px 0; padding:11px 13px; margin-top:9px; font-size:0.82rem; color:var(--text-mid); line-height:1.65; }
+.msbox.show { display:block; }
+.msbox strong { color:#1B7A4A; font-family:'Nunito',sans-serif; font-weight:900; }
+.msbox ul { padding-left:16px; margin-top:4px; }
+.msbox li { margin-bottom:3px; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:480px) {
+  .tab-btn { padding:8px 11px; font-size:0.73rem; }
+  .stitle { font-size:1.25rem; }
+  .fc-scene { height:205px; }
+  .fc-q { font-size:1rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-top">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <img src="data:image/jpeg;base64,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" alt="SAIS Logo" style="height:42px;width:auto;border-radius:4px;">
+      <div>
+        <div class="hdr-logo">Science · Stage 6</div>
+        <div style="font-size:0.62rem;color:rgba(255,255,255,0.5);font-family:'Nunito Sans',sans-serif;letter-spacing:0.03em;">Santo António International School</div>
+      </div>
+    </div>
+    <div class="hdr-sub">Cambridge Primary Science<br>0097 · A1 · Year 6</div>
+  </div>
+  <nav class="tab-nav">
+    <button class="tab-btn active" onclick="showTab('overview',this)">📋 My Exam</button>
+    <button class="tab-btn" onclick="showTab('topics',this)">🔬 Topics</button>
+    <button class="tab-btn" onclick="showTab('glossary',this)">📖 Words</button>
+    <button class="tab-btn" onclick="showTab('flashcards',this)">🃏 Flashcards</button>
+    <button class="tab-btn" onclick="showTab('practice',this)">🧪 Practice</button>
+  </nav>
+</header>
+
+<!-- ════════ TAB 1: MY EXAM ════════ -->
+<div id="tab-overview" class="tab-panel active">
+  <div class="stitle">My Summer Science Exam</div>
+  <div class="ssub">Cambridge Primary Science 0097 · Stage 6 · A1 Year 6</div>
+
+  <div class="banner">
+    <h2>📝 What does the exam look like?</h2>
+    <p>Your exam is based on the Cambridge Primary Science curriculum. It covers 7 topics from this year. There will be different types of questions — some ask for one word, some ask you to explain, and some give you data to read and think about.</p>
+    <div class="tag">Short answer · Explain · Read data · Investigation questions</div>
+  </div>
+
+  <div class="icard">
+    <h3>📚 Your 7 Topics</h3>
+    <div style="display:grid; gap:8px; margin-top:8px;">
+      <div style="display:flex; gap:10px; align-items:center; font-size:0.84rem;"><span class="pill p-phys">Physics</span> <span>6.1 Forces — mass, weight, gravity, floating, the Solar System</span></div>
+      <div style="display:flex; gap:10px; align-items:center; font-size:0.84rem;"><span class="pill p-bio">Biology</span> <span>6.2 The Human Body — circulatory system, heart, blood</span></div>
+      <div style="display:flex; gap:10px; align-items:center; font-size:0.84rem;"><span class="pill p-chem">Chemistry</span> <span>6.3 Materials — rocks, dissolving, reversible changes</span></div>
+      <div style="display:flex; gap:10px; align-items:center; font-size:0.84rem;"><span class="pill p-phys">Physics</span> <span>6.4 Electricity &amp; Light — circuits, reflection, refraction</span></div>
+      <div style="display:flex; gap:10px; align-items:center; font-size:0.84rem;"><span class="pill p-chem">Chemistry</span> <span>6.5 Chemical Changes &amp; Mixtures — new substances, separating mixtures</span></div>
+      <div style="display:flex; gap:10px; align-items:center; font-size:0.84rem;"><span class="pill p-bio">Biology</span> <span>6.6 Ecosystems — food webs, habitats, environmental impact</span></div>
+      <div style="display:flex; gap:10px; align-items:center; font-size:0.84rem;"><span class="pill p-bio">Biology</span> <span>6.7 Human Reproduction — puberty and growing up</span></div>
+    </div>
+  </div>
+
+  <div class="icard">
+    <h3>🔍 Types of question — what do they mean?</h3>
+    <ul>
+      <li><strong>State / Name / Identify</strong> — give a short, direct answer. No explanation needed.</li>
+      <li><strong>Describe</strong> — say what you can see or what happens. Use detail.</li>
+      <li><strong>Explain</strong> — say what happens AND say why. This is worth more marks.</li>
+      <li><strong>Compare</strong> — say how two things are the same AND how they are different.</li>
+      <li><strong>Suggest</strong> — use what you know to answer something new. There may be more than one right answer.</li>
+      <li><strong>Calculate</strong> — use a formula to work out a number. Show your working and give the unit.</li>
+    </ul>
+    <div class="tip"><strong>💡 Top tip:</strong> Read every question twice before you write your answer. Look at how many marks it is worth — that tells you how many points to make!</div>
+  </div>
+
+  <div class="icard">
+    <h3>🔭 Investigation skills — what to know</h3>
+    <ul>
+      <li><strong>Independent variable (IV)</strong> — what you change in an experiment.</li>
+      <li><strong>Dependent variable (DV)</strong> — what you measure.</li>
+      <li><strong>Control variables (CV)</strong> — everything you keep the same to make it a fair test.</li>
+      <li><strong>Prediction</strong> — what you think will happen, and why. Use your science knowledge!</li>
+      <li><strong>Conclusion</strong> — what you found out from your results. Link back to your prediction.</li>
+      <li><strong>Anomalous result</strong> — a result that doesn't fit the pattern. You should spot it and say why it might have happened.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════ TAB 2: TOPICS ════════ -->
+<div id="tab-topics" class="tab-panel">
+  <div class="stitle">Topic Summaries</div>
+  <div class="ssub">Tap any topic to open it — all 7 units are here!</div>
+
+  <div style="font-size:0.76rem; font-weight:800; color:var(--phys); text-transform:uppercase; letter-spacing:0.06em; margin:10px 0 8px;">⚡ Physics</div>
+
+  <div class="tacc" id="tc-61">
+    <div class="tacc-hdr" onclick="tog('61')">
+      <span class="unit-chip u-phys">6.1</span>
+      <span class="tacc-name">Forces — on Earth and in Space</span>
+      <span class="tacc-arrow">▾</span>
+    </div>
+    <div class="tacc-body" id="tb-61">
+      <div class="fact-box">⚖️ Mass (kg) measures how much matter · Weight (N) measures the pull of gravity</div>
+      <div class="kpg">
+        <div class="kpi"><strong>Mass vs Weight</strong>Mass is how much stuff (matter) is in an object. It is measured in kilograms (kg). Weight is the force of gravity pulling on that mass. It is measured in Newtons (N).</div>
+        <div class="kpi"><strong>Gravity</strong>A force that pulls all objects towards each other. The bigger the mass, the stronger the gravity. On different planets, weight changes but mass stays the same!</div>
+        <div class="kpi"><strong>Force diagrams</strong>Arrows show the size and direction of forces. Longer arrow = bigger force. Forces have a name (e.g. gravity, friction, normal force) and direction.</div>
+        <div class="kpi"><strong>Balanced vs unbalanced forces</strong>Balanced forces → no change in movement (stays still or moves at the same speed). Unbalanced forces → the object speeds up, slows down, or changes direction.</div>
+        <div class="kpi"><strong>Floating and sinking</strong>Whether an object floats or sinks depends on its mass AND its shape. A ball of clay sinks, but the same clay shaped into a boat can float — because the shape changes how the upthrust force acts.</div>
+        <div class="kpi"><strong>The Solar System</strong>All the planets orbit the Sun. Moons orbit planets. Gravity keeps them in orbit. The planets in order from the Sun: Mercury · Venus · Earth · Mars · Jupiter · Saturn · Uranus · Neptune.</div>
+      </div>
+      <div class="tip"><strong>⚠️ Watch out!</strong> In everyday life we say "weight" when we really mean "mass." In science, weight is always in Newtons (N) and mass is always in kilograms (kg).</div>
+    </div>
+  </div>
+
+  <div class="tacc" id="tc-64">
+    <div class="tacc-hdr" onclick="tog('64')">
+      <span class="unit-chip u-phys">6.4</span>
+      <span class="tacc-name">Electricity &amp; Light</span>
+      <span class="tacc-arrow">▾</span>
+    </div>
+    <div class="tacc-body" id="tb-64">
+      <div class="kpg">
+        <div class="kpi"><strong>Electric circuits</strong>For electricity to flow you need a complete circuit — no gaps! Uses standard symbols: cell (battery), bulb, switch, wire.</div>
+        <div class="kpi"><strong>Conductors and insulators</strong>Conductors let electricity flow through them (metals like copper, iron). Insulators do NOT let electricity through (plastic, rubber, wood, glass).</div>
+        <div class="kpi"><strong>Series vs parallel circuits</strong>Series: components in one loop — if one bulb goes out, all go out. Parallel: components in separate branches — each can work independently.</div>
+        <div class="kpi"><strong>Reflection of light</strong>Light bounces off a flat (plane) mirror. The angle it hits the mirror equals the angle it bounces off. Both angles are measured from the normal (a line perpendicular to the mirror).</div>
+        <div class="kpi"><strong>Refraction of light</strong>Light bends when it moves from one material to another (e.g. from air into water or glass). This is why a straw looks bent in a glass of water!</div>
+        <div class="kpi"><strong>Light travels in straight lines</strong>Light always travels in straight lines unless it is reflected or refracted. We can see objects because light bounces off them into our eyes.</div>
+      </div>
+      <div class="tip"><strong>Remember:</strong> Angle of incidence = Angle of reflection (measured from the normal, NOT the mirror surface!)</div>
+    </div>
+  </div>
+
+  <div style="font-size:0.76rem; font-weight:800; color:var(--bio); text-transform:uppercase; letter-spacing:0.06em; margin:16px 0 8px;">🫀 Biology</div>
+
+  <div class="tacc" id="tc-62">
+    <div class="tacc-hdr" onclick="tog('62')">
+      <span class="unit-chip u-bio">6.2</span>
+      <span class="tacc-name">The Human Body — Circulatory System</span>
+      <span class="tacc-arrow">▾</span>
+    </div>
+    <div class="tacc-body" id="tb-62">
+      <div class="eq-box">🫀 The heart pumps blood → arteries → capillaries → veins → back to heart</div>
+      <div class="kpg">
+        <div class="kpi"><strong>The heart</strong>A muscular pump in your chest. It beats around 60–100 times per minute. Its job is to pump blood all around your body continuously.</div>
+        <div class="kpi"><strong>Blood vessels</strong>Arteries carry blood AWAY from the heart (under high pressure). Veins carry blood BACK to the heart. Capillaries are tiny vessels that connect arteries and veins — they go right into tissues.</div>
+        <div class="kpi"><strong>What does blood carry?</strong>Oxygen (from the lungs), nutrients (from digestion), and waste products (like carbon dioxide). It delivers what cells need and collects their waste.</div>
+        <div class="kpi"><strong>Why is it a system?</strong>The heart, blood, and blood vessels all work together as the circulatory system. Many vertebrate animals (fish, birds, mammals) have similar systems.</div>
+        <div class="kpi"><strong>Staying healthy</strong>Exercise makes your heart stronger. A healthy diet keeps blood vessels clear. Smoking damages blood vessels and reduces how much oxygen your blood can carry.</div>
+        <div class="kpi"><strong>Diseases</strong>High blood pressure, heart disease, and blocked arteries can all affect the circulatory system. A balanced lifestyle reduces the risk of these diseases.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tacc" id="tc-66">
+    <div class="tacc-hdr" onclick="tog('66')">
+      <span class="unit-chip u-bio">6.6</span>
+      <span class="tacc-name">Ecosystems</span>
+      <span class="tacc-arrow">▾</span>
+    </div>
+    <div class="tacc-body" id="tb-66">
+      <div class="kpg">
+        <div class="kpi"><strong>Ecosystem</strong>All the living things in an area AND the non-living environment around them (soil, water, sunlight, temperature). Everything is connected!</div>
+        <div class="kpi"><strong>Food webs</strong>A food web shows the feeding relationships between many organisms. Arrows point from the food to the feeder (showing the direction of energy transfer). More complex than a food chain.</div>
+        <div class="kpi"><strong>Producers</strong>Plants and algae — they make their own food using sunlight (photosynthesis). All food webs start with a producer.</div>
+        <div class="kpi"><strong>Consumers</strong>Animals that eat other organisms. Primary consumers eat plants. Secondary consumers eat primary consumers. Tertiary consumers eat secondary consumers.</div>
+        <div class="kpi"><strong>Decomposers</strong>Bacteria and fungi that break down dead organisms, returning nutrients to the soil. Without them, nutrients would be locked away in dead matter forever.</div>
+        <div class="kpi"><strong>Human impact</strong>Deforestation, pollution, hunting, and climate change all disrupt ecosystems. Removing one organism can have knock-on effects throughout the whole food web.</div>
+      </div>
+      <div class="fact-box">🌱 Producer → Primary consumer → Secondary consumer → Tertiary consumer</div>
+      <div class="tip"><strong>Remember:</strong> Arrows in a food web show the direction of energy flow — always point from the organism being eaten TO the organism doing the eating.</div>
+    </div>
+  </div>
+
+  <div class="tacc" id="tc-67">
+    <div class="tacc-hdr" onclick="tog('67')">
+      <span class="unit-chip u-bio">6.7</span>
+      <span class="tacc-name">Human Reproduction &amp; Puberty</span>
+      <span class="tacc-arrow">▾</span>
+    </div>
+    <div class="tacc-body" id="tb-67">
+      <div class="kpg">
+        <div class="kpi"><strong>Puberty</strong>The time in your life when your body changes from a child's body to an adult's body. It happens because of hormones released by the brain and reproductive organs.</div>
+        <div class="kpi"><strong>Changes in everyone</strong>Growth in height and weight, body hair, skin changes (spots may appear), body shape changes, stronger body odour, emotional changes.</div>
+        <div class="kpi"><strong>Changes in females</strong>Breasts develop, hips widen, menstrual cycle begins (usually between ages 10–16).</div>
+        <div class="kpi"><strong>Changes in males</strong>Voice breaks and becomes deeper, shoulders broaden, facial hair grows, testes and penis grow.</div>
+        <div class="kpi"><strong>Hormones</strong>Chemical messengers in the blood that control puberty. Oestrogen and progesterone in females; testosterone in males.</div>
+        <div class="kpi"><strong>It's normal!</strong>Everyone goes through puberty — but at different times and at different speeds. It is a completely normal and healthy part of growing up.</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="font-size:0.76rem; font-weight:800; color:var(--chem); text-transform:uppercase; letter-spacing:0.06em; margin:16px 0 8px;">⚗️ Chemistry</div>
+
+  <div class="tacc" id="tc-63">
+    <div class="tacc-hdr" onclick="tog('63')">
+      <span class="unit-chip u-chem">6.3</span>
+      <span class="tacc-name">Materials, Rocks &amp; Physical Change</span>
+      <span class="tacc-arrow">▾</span>
+    </div>
+    <div class="tacc-body" id="tb-63">
+      <div class="kpg">
+        <div class="kpi"><strong>States of matter</strong>Solid: fixed shape and volume. Liquid: fixed volume but takes the shape of the container. Gas: fills any container, can be compressed.</div>
+        <div class="kpi"><strong>Reversible physical changes</strong>Melting, freezing, evaporation, condensation and dissolving are all reversible — the substance has not changed, just its state. You can get it back!</div>
+        <div class="kpi"><strong>Dissolving</strong>When a solute dissolves in a solvent it makes a solution. The solute hasn't disappeared — it's still there but the particles have mixed in with the solvent particles. Mass is conserved.</div>
+        <div class="kpi"><strong>Igneous rocks</strong>Formed when molten rock (magma or lava) cools and hardens. E.g. granite, basalt. Crystals can form — the slower the cooling, the larger the crystals.</div>
+        <div class="kpi"><strong>Sedimentary rocks</strong>Formed from layers of sediment (tiny particles) pressed together over millions of years. May contain fossils. E.g. limestone, sandstone, chalk.</div>
+        <div class="kpi"><strong>Metamorphic rocks</strong>Formed when existing rocks are changed by heat and/or pressure (but not melted). E.g. marble (from limestone), slate (from mudstone).</div>
+      </div>
+      <div class="fact-box">🪨 Igneous → cooled magma · Sedimentary → layers of particles · Metamorphic → heat &amp; pressure</div>
+    </div>
+  </div>
+
+  <div class="tacc" id="tc-65">
+    <div class="tacc-hdr" onclick="tog('65')">
+      <span class="unit-chip u-chem">6.5</span>
+      <span class="tacc-name">Chemical Changes &amp; Mixtures</span>
+      <span class="tacc-arrow">▾</span>
+    </div>
+    <div class="tacc-body" id="tb-65">
+      <div class="kpg">
+        <div class="kpi"><strong>Physical change</strong>No new substance is made. The change can be reversed (e.g. melting ice, dissolving salt, bending a wire). The material is still the same substance.</div>
+        <div class="kpi"><strong>Chemical change</strong>A new substance is made. Usually CANNOT be reversed. Signs: colour change, gas produced (bubbles), light or heat produced, a solid forms in a liquid (precipitate).</div>
+        <div class="kpi"><strong>Examples of chemical change</strong>Burning wood (ash formed), cooking an egg (can't un-cook it!), iron rusting, vinegar + bicarbonate of soda → bubbles of CO₂.</div>
+        <div class="kpi"><strong>Mixtures</strong>Two or more substances together but NOT chemically joined. They can be separated by physical methods. E.g. sand + water, salt + pepper, air.</div>
+        <div class="kpi"><strong>Filtering</strong>Separates an insoluble solid from a liquid. The liquid passes through the filter paper; the solid stays on top. Used to separate sand from water.</div>
+        <div class="kpi"><strong>Evaporation</strong>Separates a dissolved solid from a solution. Heat causes the liquid to evaporate, leaving the solid behind. Used to get salt from salt water.</div>
+      </div>
+      <div class="tip"><strong>Key question:</strong> Is a new substance made? YES → chemical change. NO → physical change.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ TAB 3: GLOSSARY ════════ -->
+<div id="tab-glossary" class="tab-panel">
+  <div class="stitle">Key Words</div>
+  <div class="ssub">Search for any word or filter by topic 🔍</div>
+  <div class="search-wrap">
+    <span class="si">🔍</span>
+    <input type="text" id="gi" placeholder="Type a word to search…" oninput="rg()">
+  </div>
+  <div class="chips">
+    <button class="chip active" onclick="sc('all',this)">All</button>
+    <button class="chip bio-c" onclick="sc('bio',this)">Biology</button>
+    <button class="chip chem-c" onclick="sc('chem',this)">Chemistry</button>
+    <button class="chip phys-c" onclick="sc('phys',this)">Physics</button>
+    <button class="chip earth-c" onclick="sc('earth',this)">Earth &amp; Space</button>
+  </div>
+  <div class="gcount" id="gco"></div>
+  <div id="gg"></div>
+</div>
+
+<!-- ════════ TAB 4: FLASHCARDS ════════ -->
+<div id="tab-flashcards" class="tab-panel">
+  <div class="stitle">Flashcards</div>
+  <div class="ssub">Tap the card to see the answer · Use the buttons to track how you're doing!</div>
+  <div class="deckrow">
+    <button class="dbtn active" onclick="ld('bio',this)">🫀 Biology</button>
+    <button class="dbtn" onclick="ld('chem',this)">⚗️ Chemistry</button>
+    <button class="dbtn" onclick="ld('phys',this)">⚡ Physics</button>
+    <button class="dbtn" onclick="ld('earth',this)">🌍 Earth &amp; Space</button>
+  </div>
+  <div class="fc-area">
+    <div class="fc-ctr">Card <span id="fcc">1</span> of <span id="fct">1</span></div>
+    <div class="pbar"><div class="pfill" id="pf" style="width:0%"></div></div>
+    <div class="fc-scene" onclick="flip()">
+      <div class="fc-in" id="fci">
+        <div class="fc-face fc-fr">
+          <div class="fc-hint">Tap to see the answer!</div>
+          <div class="fc-q" id="fcq">—</div>
+          <div class="fc-tag" id="fct2"></div>
+        </div>
+        <div class="fc-face fc-bk">
+          <div class="fc-aterm" id="fat">—</div>
+          <div class="fc-abody" id="fab">—</div>
+          <div class="fc-aex" id="fae">—</div>
+        </div>
+      </div>
+    </div>
+    <div class="fc-nav">
+      <button class="fcbtn" id="fp" onclick="prev()">← Back</button>
+      <button class="fcbtn shuf" onclick="shuf()">⇄ Mix up!</button>
+      <button class="fcbtn" id="fn" onclick="nxt()">Next →</button>
+    </div>
+    <div class="conf-row">
+      <button class="cbtn c-again" onclick="nxt()">😕 Try again</button>
+      <button class="cbtn c-ok" onclick="nxt()">🤔 Almost!</button>
+      <button class="cbtn c-got" onclick="nxt()">✅ Got it!</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ TAB 5: PRACTICE ════════ -->
+<div id="tab-practice" class="tab-panel">
+  <div class="stitle">Practice Questions</div>
+  <div class="ssub">Try the question first — then check your answer! 💪</div>
+  <div class="ptabs">
+    <button class="ptbtn active" onclick="spt('bio',this)">🫀 Biology</button>
+    <button class="ptbtn" onclick="spt('chem',this)">⚗️ Chemistry</button>
+    <button class="ptbtn" onclick="spt('phys',this)">⚡ Physics</button>
+    <button class="ptbtn" onclick="spt('tws',this)">🔭 Investigation</button>
+  </div>
+
+  <!-- BIOLOGY -->
+  <div class="ppanel active" id="pp-bio">
+    <div class="stim">
+      <div class="stim-hdr"><strong>Diagram — The Circulatory System</strong><span class="pill p-bio">Biology · 6.2</span></div>
+      <div class="stim-body">
+        <p>The circulatory system is made up of the heart, blood, and blood vessels. Blood travels around the body in a continuous loop: from the heart → to the lungs → back to the heart → to the rest of the body → and back again.</p>
+        <table>
+          <tr><th>Blood vessel</th><th>Direction of flow</th><th>Feature</th></tr>
+          <tr><td>Artery</td><td>Away from the heart</td><td>Thick walls, high pressure</td></tr>
+          <tr><td>Vein</td><td>Back to the heart</td><td>Thinner walls, has valves</td></tr>
+          <tr><td>Capillary</td><td>Connects arteries and veins</td><td>Very thin — one cell thick</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="qblock">
+      <div class="qhdr"><span class="qnum">Question 1 — The Heart</span><span class="qmarks">2 marks</span></div>
+      <div class="qbody">
+        <p>State TWO things that blood carries around the body. [2]</p>
+        <div class="anslines"> </div>
+        <button class="msbtn" onclick="tm(this)">✅ Check my answer</button>
+        <div class="msbox"><strong>Award 1 mark each for any 2 of:</strong><ul><li>Oxygen</li><li>Nutrients (food)</li><li>Carbon dioxide (waste gas)</li><li>Other waste products</li></ul></div>
+      </div>
+    </div>
+    <div class="qblock">
+      <div class="qhdr"><span class="qnum">Question 2 — Blood vessels</span><span class="qmarks">3 marks</span></div>
+      <div class="qbody">
+        <p><strong>(a)</strong> Name the blood vessel that carries blood AWAY from the heart. [1]</p>
+        <div class="anslines" style="min-height:30px"> </div>
+        <p><strong>(b)</strong> Explain why capillaries are so important, even though they are very small. [2]</p>
+        <div class="anslines"> </div>
+        <button class="msbtn" onclick="tm(this)">✅ Check my answer</button>
+        <div class="msbox"><strong>(a)</strong> Artery [1]<br><br><strong>(b)</strong> Capillaries reach into all the tissues / organs of the body [1] so oxygen and nutrients can be delivered directly to cells (and waste collected) [1].</div>
+      </div>
+    </div>
+    <div class="qblock">
+      <div class="qhdr"><span class="qnum">Question 3 — Ecosystems</span><span class="qmarks">4 marks</span></div>
+      <div class="qbody">
+        <p>Look at this food chain: <strong>grass → grasshopper → frog → snake → hawk</strong></p>
+        <p><strong>(a)</strong> What is the producer in this food chain? [1]</p>
+        <div class="anslines" style="min-height:28px"> </div>
+        <p><strong>(b)</strong> A disease kills most of the frogs. Explain what might happen to the number of grasshoppers and the number of snakes. [3]</p>
+        <div class="anslines" style="min-height:80px"> </div>
+        <button class="msbtn" onclick="tm(this)">✅ Check my answer</button>
+        <div class="msbox"><strong>(a)</strong> Grass [1]<br><br><strong>(b)</strong> Grasshoppers: their numbers would increase [1] because fewer frogs are eating them [1].<br>Snakes: their numbers would decrease [1] because there are fewer frogs for them to eat / less food available [1].<br><em>(Award up to 3 marks total for grasshopper and snake responses.)</em></div>
+      </div>
+    </div>
+    <div class="qblock">
+      <div class="qhdr"><span class="qnum">Question 4 — Puberty</span><span class="qmarks">3 marks</span></div>
+      <div class="qbody">
+        <p>Describe THREE changes that happen to BOTH males and females during puberty. [3]</p>
+        <div class="anslines" style="min-height:70px"> </div>
+        <button class="msbtn" onclick="tm(this)">✅ Check my answer</button>
+        <div class="msbox"><strong>Award 1 mark each for any 3 of:</strong><ul><li>Growth spurt (getting taller/bigger)</li><li>Body hair grows (underarm, pubic area, legs)</li><li>Skin may become oilier / spots may appear</li><li>Body shape changes</li><li>Stronger body odour / sweating more</li><li>Emotional changes / mood changes</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHEMISTRY -->
+  <div class="ppanel" id="pp-chem">
+    <div class="stim">
+      <div class="stim-hdr"><strong>Experiment — Chemical or Physical?</strong><span class="pill p-chem">Chemistry · 6.5</span></div>
+      <div class="stim-body">
+        <p>A student carried out four investigations. Here are the results:</p>
+        <table>
+          <tr><th>Investigation</th><th>What happened</th></tr>
+          <tr><td>Ice cube left on a plate</td><td>Melted into liquid water</td></tr>
+          <tr><td>Iron nail left in rain</td><td>Turned orange/brown and crumbled</td></tr>
+          <tr><td>Sugar stirred into tea</td><td>Disappeared into the liquid</td></tr>
+          <tr><td>Vinegar added to bicarbonate of soda</td><td>Produced lots of bubbles</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="qblock">
+      <div class="qhdr"><span class="qnum">Question 1 — Physical or chemical change?</span><span class="qmarks">4 marks</span></div>
+      <div class="qbody">
+        <p>For each investigation in the table, state whether it is a physical change or a chemical change. Give a reason for ONE of your answers. [4]</p>
+        <div class="anslines" style="min-height:90px"> </div>
+        <button class="msbtn" onclick="tm(this)">✅ Check my answer</button>
+        <div class="msbox">
+          <strong>Physical changes:</strong> Ice melting [1] · Sugar dissolving in tea [1]<br>
+          <strong>Chemical changes:</strong> Iron rusting [1] · Vinegar + bicarb [1]<br><br>
+          <strong>Reason (1 mark for any valid reason, e.g.):</strong>
+          <ul><li>The iron rusting is a chemical change because a new substance (rust) is formed and it cannot easily be reversed.</li><li>The ice melting is a physical change because it is just water changing state — no new substance is made and it can be refrozen.</li><li>Vinegar + bicarb is a chemical change because gas is produced and a new substance is made.</li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="qblock">
+      <div class="qhdr"><span class="qnum">Question 2 — Separating mixtures</span><span class="qmarks">4 marks</span></div>
+      <div class="qbody">
+        <p>A student has a mixture of salt dissolved in water. She wants to get the salt back.</p>
+        <p><strong>(a)</strong> Name the method she should use to get the salt back from the solution. [1]</p>
+        <div class="anslines" style="min-height:28px"> </div>
+        <p><strong>(b)</strong> Explain how this method works. [2]</p>
+        <div class="anslines"> </div>
+        <p><strong>(c)</strong> Would filtration work to separate the salt from the water? Explain your answer. [1]</p>
+        <div class="anslines" style="min-height:28px"> </div>
+        <button class="msbtn" onclick="tm(this)">✅ Check my answer</button>
+        <div class="msbox"><strong>(a)</strong> Evaporation [1]<br><br><strong>(b)</strong> The water is heated [1] and it evaporates / turns to water vapour and escapes, leaving the solid salt behind [1].<br><br><strong>(c)</strong> No — filtration would not work [1] because the salt has dissolved into the water and the particles are too small to be caught by a filter.</div>
+      </div>
+    </div>
+    <div class="qblock">
+      <div class="qhdr"><span class="qnum">Question 3 — Rocks</span><span class="qmarks">3 marks</span></div>
+      <div class="qbody">
+        <p>Name the THREE types of rock and explain how ONE of them is formed. [3]</p>
+        <div class="anslines" style="min-height:70px"> </div>
+        <button class="msbtn" onclick="tm(this)">✅ Check my answer</button>
+        <div class="msbox"><strong>1 mark each for naming:</strong> Igneous · Sedimentary · Metamorphic<br><br><strong>Explanation (1 mark for any accurate explanation, e.g.):</strong><ul><li>Igneous: formed when magma (molten rock) cools and hardens — either underground or after erupting as lava.</li><li>Sedimentary: formed from layers of tiny particles (sediment) that are pressed together and cemented over millions of years.</li><li>Metamorphic: formed when existing rocks are changed by great heat and/or pressure underground.</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHYSICS -->
+  <div class="ppanel" id="pp-phys">
+    <div class="stim">
+      <div class="stim-hdr"><strong>Scenario — Forces on a Book</strong><span class="pill p-phys">Physics · 6.1 &amp; 6.4</span></div>
+      <div class="stim-body">
+        <p>A book is sitting still on a table. Two forces act on it: gravity pulling it down, and a normal (contact) force from the table pushing it up. The book does not move.</p>
+      </div>
+    </div>
+    <div class="qblock">
+      <div class="qhdr"><span class="qnum">Question 1 — Mass and weight</span><span class="qmarks">3 marks</span></div>
+      <div class="qbody">
+        <p><strong>(a)</strong> A book has a mass of 0.5 kg. On Earth, gravity is approximately 10 N/kg. Calculate the weight of the book. [2]</p>
+        <div class="anslines"> </div>
+        <p><strong>(b)</strong> The same book is taken to the Moon, where gravity is weaker. State what happens to the book's mass and weight on the Moon. [2]</p>
+        <div class="anslines"> </div>
+        <button class="msbtn" onclick="tm(this)">✅ Check my answer</button>
+        <div class="msbox"><strong>(a)</strong> Weight = mass × gravity = 0.5 × 10 = <strong>5 N</strong> [2] (1 mark for method, 1 mark for correct answer with unit)<br><br><strong>(b)</strong> Mass stays the same (0.5 kg) — no matter has been added or removed [1]. Weight decreases — because gravity on the Moon is weaker [1].</div>
+      </div>
+    </div>
+    <div class="qblock">
+      <div class="qhdr"><span class="qnum">Question 2 — Balanced forces</span><span class="qmarks">2 marks</span></div>
+      <div class="qbody">
+        <p>The book is sitting still on the table. Explain why the book does not move, using the idea of balanced forces. [2]</p>
+        <div class="anslines"> </div>
+        <button class="msbtn" onclick="tm(this)">✅ Check my answer</button>
+        <div class="msbox">The forces are balanced [1] — gravity pulls the book down and the normal force from the table pushes up with an equal force — so there is no net force and the book stays still [1].</div>
+      </div>
+    </div>
+    <div class="qblock">
+      <div class="qhdr"><span class="qnum">Question 3 — Light and circuits</span><span class="qmarks">4 marks</span></div>
+      <div class="qbody">
+        <p><strong>(a)</strong> A ray of light hits a mirror. The angle of incidence is 35°. What is the angle of reflection? [1]</p>
+        <div class="anslines" style="min-height:28px"> </div>
+        <p><strong>(b)</strong> Explain what refraction is, and give an everyday example. [2]</p>
+        <div class="anslines"> </div>
+        <p><strong>(c)</strong> Name ONE material that is a good conductor of electricity. [1]</p>
+        <div class="anslines" style="min-height:28px"> </div>
+        <button class="msbtn" onclick="tm(this)">✅ Check my answer</button>
+        <div class="msbox"><strong>(a)</strong> 35° [1] — angle of incidence always equals angle of reflection.<br><br><strong>(b)</strong> Refraction is when light bends as it moves from one material to another [1]. Example: a straw looking bent in a glass of water / a swimming pool looking shallower than it is [1].<br><br><strong>(c)</strong> Any metal — e.g. copper, iron, aluminium, gold [1].</div>
+      </div>
+    </div>
+    <div class="qblock">
+      <div class="qhdr"><span class="qnum">Question 4 — Floating and sinking</span><span class="qmarks">3 marks</span></div>
+      <div class="qbody">
+        <p>A ball of modelling clay sinks in water. The same clay, shaped into a boat shape, floats. Explain why the shape makes a difference. [3]</p>
+        <div class="anslines" style="min-height:70px"> </div>
+        <button class="msbtn" onclick="tm(this)">✅ Check my answer</button>
+        <div class="msbox"><strong>Award 1 mark each for:</strong><ul><li>Whether an object floats or sinks depends on its mass AND its shape (not just mass alone).</li><li>The boat shape is hollow / spreads the clay over a larger area / traps air inside.</li><li>This means the upthrust (push up from the water) can support the weight of the clay — so it floats.</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TWS / INVESTIGATION -->
+  <div class="ppanel" id="pp-tws">
+    <div class="stim">
+      <div class="stim-hdr"><strong>Investigation — Does salt affect how fast water evaporates?</strong><span class="pill p-tws">Investigation Skills</span></div>
+      <div class="stim-body">
+        <p>A student wants to find out whether adding salt to water affects how quickly the water evaporates. She puts 50 ml of water in one dish, and 50 ml of salt water in another. She leaves both near a sunny window and checks them every day.</p>
+        <table>
+          <tr><th>Day</th><th>Water remaining in dish A (plain water, ml)</th><th>Water remaining in dish B (salt water, ml)</th></tr>
+          <tr><td>0</td><td>50</td><td>50</td></tr>
+          <tr><td>2</td><td>42</td><td>44</td></tr>
+          <tr><td>4</td><td>33</td><td>37</td></tr>
+          <tr><td>6</td><td>22</td><td>28</td></tr>
+          <tr><td>8</td><td>10</td><td>20</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="qblock">
+      <div class="qhdr"><span class="qnum">Question 1 — Variables</span><span class="qmarks">3 marks</span></div>
+      <div class="qbody">
+        <p>Identify the independent variable, the dependent variable, and ONE control variable in this investigation. [3]</p>
+        <div class="anslines"> </div>
+        <button class="msbtn" onclick="tm(this)">✅ Check my answer</button>
+        <div class="msbox"><strong>Independent variable:</strong> whether salt is added to the water (or not) [1]<br><strong>Dependent variable:</strong> the volume of water remaining / how fast the water evaporates [1]<br><strong>Control variable (any 1):</strong> volume of water at the start (50 ml) / position near window / same size dish / same temperature [1]</div>
+      </div>
+    </div>
+    <div class="qblock">
+      <div class="qhdr"><span class="qnum">Question 2 — Reading the data</span><span class="qmarks">3 marks</span></div>
+      <div class="qbody">
+        <p><strong>(a)</strong> Describe the pattern shown in the results for plain water (Dish A). [1]</p>
+        <div class="anslines" style="min-height:28px"> </div>
+        <p><strong>(b)</strong> Compare the evaporation rates of Dish A and Dish B. What do the results suggest? [2]</p>
+        <div class="anslines"> </div>
+        <button class="msbtn" onclick="tm(this)">✅ Check my answer</button>
+        <div class="msbox"><strong>(a)</strong> As the number of days increases, the amount of water in Dish A decreases (it evaporates). [1]<br><br><strong>(b)</strong> Dish A (plain water) loses water faster than Dish B (salt water) [1] — the results suggest that salt slows down evaporation [1].</div>
+      </div>
+    </div>
+    <div class="qblock">
+      <div class="qhdr"><span class="qnum">Question 3 — Conclusion</span><span class="qmarks">2 marks</span></div>
+      <div class="qbody">
+        <p>Write a conclusion for this investigation. Your conclusion should refer to the data. [2]</p>
+        <div class="anslines"> </div>
+        <button class="msbtn" onclick="tm(this)">✅ Check my answer</button>
+        <div class="msbox">The results show that plain water evaporates faster than salt water [1]. For example, after 8 days, Dish A had only 10 ml remaining while Dish B still had 20 ml — meaning the plain water evaporated twice as fast. This suggests that salt slows down evaporation [1].</div>
+      </div>
+    </div>
+    <div class="qblock">
+      <div class="qhdr"><span class="qnum">Question 4 — Improving the investigation</span><span class="qmarks">2 marks</span></div>
+      <div class="qbody">
+        <p>Suggest ONE way the student could improve this investigation to make the results more reliable. [2]</p>
+        <div class="anslines"> </div>
+        <button class="msbtn" onclick="tm(this)">✅ Check my answer</button>
+        <div class="msbox">Any valid improvement, e.g.:<ul><li>Repeat the experiment more than once and calculate a mean — this would make the results more reliable [1] because it reduces the effect of any one unusual result [1].</li><li>Use more dishes with different amounts of salt — this would give more data points to see if there is a pattern [1 + 1].</li><li>Keep the dishes in a controlled environment (not near a window) — this removes the effect of changing sunlight [1 + 1].</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end practice -->
+
+<!-- ════════ DATA & SCRIPTS ════════ -->
+<script>
+// ── TABS ──
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+// ── ACCORDION ──
+function tog(id) {
+  const b = document.getElementById('tb-' + id);
+  const c = document.getElementById('tc-' + id);
+  const o = b.classList.contains('open');
+  b.classList.toggle('open', !o);
+  c.classList.toggle('open', !o);
+}
+// ── PRACTICE TABS ──
+function spt(id, btn) {
+  document.querySelectorAll('.ppanel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.ptbtn').forEach(b => b.classList.remove('active'));
+  document.getElementById('pp-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+// ── MARK SCHEME TOGGLE ──
+function tm(btn) {
+  const box = btn.nextElementSibling;
+  const v = box.classList.contains('show');
+  box.classList.toggle('show', !v);
+  btn.textContent = v ? '✅ Check my answer' : '🙈 Hide answer';
+}
+
+// ── GLOSSARY ──
+const gdata = [
+  // Biology
+  { t:'Heart', c:'bio', d:'A muscular organ that pumps blood continuously around the body. In humans it beats 60–100 times every minute.', e:'Exercise makes your heart beat faster to deliver more oxygen to muscles.' },
+  { t:'Artery', c:'bio', d:'A blood vessel that carries blood AWAY from the heart. Arteries have thick muscular walls because blood flows through them at high pressure.', e:'The aorta is the largest artery in the body.' },
+  { t:'Vein', c:'bio', d:'A blood vessel that carries blood BACK TO the heart. Veins have thinner walls than arteries and contain valves to stop blood flowing backwards.', e:'The jugular vein carries blood from the head back to the heart.' },
+  { t:'Capillary', c:'bio', d:'The tiniest blood vessels — just one cell thick. They connect arteries and veins and allow oxygen and nutrients to pass to body cells.', e:'Capillaries reach into every tissue in your body.' },
+  { t:'Circulatory system', c:'bio', d:'The system made up of the heart, blood, and blood vessels that transports oxygen, nutrients, and waste around the body.', e:'Many vertebrates (fish, birds, mammals) have a similar system.' },
+  { t:'Producer', c:'bio', d:'An organism that makes its own food using sunlight — plants and algae. They are always at the start of a food chain or web.', e:'Grass, oak trees, seaweed are all producers.' },
+  { t:'Consumer', c:'bio', d:'An organism that gets energy by eating other organisms. Cannot make its own food.', e:'Caterpillars (primary), frogs (secondary), hawks (tertiary).' },
+  { t:'Decomposer', c:'bio', d:'Organisms (bacteria and fungi) that break down dead organic matter, releasing nutrients back into the soil.', e:'Without decomposers, dead leaves and animals would never disappear.' },
+  { t:'Food web', c:'bio', d:'A diagram showing the feeding relationships between many organisms in an ecosystem. More realistic than a single food chain.', e:'Arrows show the direction of energy transfer — always from food to feeder.' },
+  { t:'Ecosystem', c:'bio', d:'All the living organisms in an area AND the non-living environment they live in (soil, water, sunlight, temperature), all interacting together.', e:'A pond, a rainforest, and a garden are all ecosystems.' },
+  { t:'Puberty', c:'bio', d:'The time when the body changes from a child\'s body to an adult\'s body, triggered by hormones. It happens to everyone, at different times.', e:'Usually starts between ages 8–14 in females; 9–14 in males.' },
+  { t:'Hormone', c:'bio', d:'A chemical messenger made by glands in the body and carried in the blood. Hormones control many processes including puberty and growth.', e:'Testosterone (males) and oestrogen (females) control many puberty changes.' },
+  // Chemistry
+  { t:'Physical change', c:'chem', d:'A change where NO new substance is made. The change is usually reversible. The material can be returned to its original state.', e:'Melting, freezing, dissolving, evaporation are all physical changes.' },
+  { t:'Chemical change', c:'chem', d:'A change where one or more NEW substances are made. Usually irreversible. Signs: gas produced, colour change, heat/light released, precipitate formed.', e:'Burning, rusting, cooking — all chemical changes.' },
+  { t:'Dissolving', c:'chem', d:'When a solid (solute) mixes completely with a liquid (solvent) to make a solution. The solid isn\'t destroyed — its particles are just spread evenly through the liquid.', e:'Salt dissolving in water — the salt is still there; taste the water!' },
+  { t:'Filtration', c:'chem', d:'A method of separating an insoluble solid from a liquid. The liquid passes through the filter paper; the solid particles are left behind.', e:'Used to separate sand from water — sand stays on filter paper, water drips through.' },
+  { t:'Evaporation', c:'chem', d:'A method of separating a dissolved solid from a solution by heating. The liquid turns to vapour and escapes, leaving the solid behind.', e:'Used to recover salt from salt water.' },
+  { t:'Mixture', c:'chem', d:'Two or more substances mixed together but not chemically joined. They can be separated by physical methods.', e:'Sand and water, salt and pepper, air are all mixtures.' },
+  { t:'Igneous rock', c:'chem', d:'Rock formed when magma (underground) or lava (above ground) cools and solidifies. May contain crystals — slow cooling = larger crystals.', e:'Granite, basalt. Pumice is a very light igneous rock.' },
+  { t:'Sedimentary rock', c:'chem', d:'Rock formed from layers of sediment (tiny particles of rock, shells, sand) that are compressed and cemented together over millions of years. May contain fossils.', e:'Limestone, sandstone, chalk, mudstone.' },
+  { t:'Metamorphic rock', c:'chem', d:'Rock formed when existing rocks are changed by intense heat and/or pressure deep underground, but without melting completely.', e:'Marble (from limestone), slate (from mudstone), quartzite (from sandstone).' },
+  { t:'Solution', c:'chem', d:'A mixture made when a solute dissolves in a solvent. It is clear (transparent) and the solute cannot be seen. No particles settle to the bottom.', e:'Salt water, sugar water, copper sulfate solution.' },
+  // Physics
+  { t:'Mass', c:'phys', d:'The amount of matter in an object. Measured in kilograms (kg) or grams (g). Mass does NOT change when an object is moved to a different planet.', e:'A 2 kg bag of sugar has a mass of 2 kg everywhere in the universe.' },
+  { t:'Weight', c:'phys', d:'The force of gravity on an object. Measured in Newtons (N). Weight CHANGES depending on the strength of gravity — it is less on the Moon.', e:'Weight = mass × gravitational field strength (e.g. 2 kg × 10 N/kg = 20 N).' },
+  { t:'Gravity', c:'phys', d:'A force of attraction between all objects with mass. The bigger the mass, the stronger the gravitational pull. Gravity keeps planets in orbit around the Sun.', e:'On Earth, gravity = ~10 N/kg. On the Moon, ~1.6 N/kg.' },
+  { t:'Force diagram', c:'phys', d:'A diagram with arrows showing all the forces acting on an object. The arrow\'s direction shows which way the force acts; the arrow\'s length shows how strong it is.', e:'A book on a table: arrow down (gravity) and equal arrow up (normal force).' },
+  { t:'Balanced forces', c:'phys', d:'When forces cancel each other out — no net force. The object stays still or continues moving at the same speed and direction.', e:'A book on a table: gravity down = normal force up → balanced → stays still.' },
+  { t:'Unbalanced forces', c:'phys', d:'When forces do NOT cancel out — there is a net force. The object changes speed (accelerates or decelerates) or changes direction.', e:'Kicking a ball: the kick force is greater than friction → ball speeds up.' },
+  { t:'Reflection', c:'phys', d:'When light bounces off a surface. From a flat (plane) mirror, the angle of incidence always equals the angle of reflection (measured from the normal).', e:'Seeing your face in a mirror — light bounces from your face to the mirror to your eyes.' },
+  { t:'Refraction', c:'phys', d:'The bending of light when it passes from one transparent material to another (e.g. from air to water). Caused by the change in speed of light.', e:'A straw looks bent in a glass of water — refraction at the air-water boundary.' },
+  { t:'Conductor', c:'phys', d:'A material that lets electricity (or heat) flow through it easily. Most metals are good conductors.', e:'Copper, iron, gold, aluminium — great electrical conductors.' },
+  { t:'Insulator', c:'phys', d:'A material that does NOT let electricity (or heat) flow through it easily. Used to keep us safe from electric currents.', e:'Plastic, rubber, wood, glass, ceramic.' },
+  // Earth & Space
+  { t:'Solar System', c:'earth', d:'The Sun and everything that orbits it: 8 planets, their moons, asteroids, comets, and other objects. Gravity holds it all together.', e:'Mercury · Venus · Earth · Mars · Jupiter · Saturn · Uranus · Neptune' },
+  { t:'Orbit', c:'earth', d:'The curved path that a planet or moon follows as it travels around a larger object, kept in place by gravity.', e:'Earth takes 365.25 days to complete one orbit of the Sun.' },
+  { t:'Satellite', c:'earth', d:'Any object that orbits a larger object. Natural satellites are moons; artificial satellites are built by humans and launched into space.', e:'The Moon is Earth\'s only natural satellite. Many artificial ones are used for GPS and communication.' },
+  { t:'Normal (optics)', c:'phys', d:'An imaginary line drawn at 90° (perpendicular) to a surface at the point where light hits it. Angles of reflection and refraction are measured from the normal — NOT the surface.', e:'If the angle of incidence from the normal is 40°, the angle of reflection is also 40°.' },
+];
+
+let curCat = 'all';
+function sc(cat, el) {
+  curCat = cat;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  rg();
+}
+function rg() {
+  const q = document.getElementById('gi').value.toLowerCase();
+  const grid = document.getElementById('gg');
+  grid.innerHTML = '';
+  let n = 0;
+  const cn = { bio:'Biology', chem:'Chemistry', phys:'Physics', earth:'Earth & Space' };
+  const cp = { bio:'p-bio', chem:'p-chem', phys:'p-phys', earth:'p-earth' };
+  gdata.forEach(item => {
+    if ((curCat === 'all' || item.c === curCat) &&
+        (item.t.toLowerCase().includes(q) || item.d.toLowerCase().includes(q))) {
+      n++;
+      grid.innerHTML += `<div class="gitem show">
+        <div class="gterm">${item.t} <span class="pill ${cp[item.c]}">${cn[item.c]}</span></div>
+        <div class="gdef">${item.d}</div>
+        <div class="gex">💡 ${item.e}</div>
+      </div>`;
+    }
+  });
+  document.getElementById('gco').textContent = `Showing ${n} of ${gdata.length} words`;
+}
+rg();
+
+// ── FLASHCARD DECKS ──
+const decks = {
+  bio: [
+    { q:'What is the job of the heart?', a:'To pump blood continuously around the body, delivering oxygen and nutrients to all cells and collecting waste.', e:'Your heart beats about 70 times every minute — over 100,000 times a day!', s:'Biology · Circulatory System' },
+    { q:'Name the THREE types of blood vessel', a:'Arteries (away from heart), Veins (back to heart), Capillaries (connect arteries and veins in tissues)', e:'Arteries Away, Veins return — a helpful way to remember!', s:'Biology · Circulatory System' },
+    { q:'Name THREE things blood carries', a:'Oxygen · Nutrients (from food) · Carbon dioxide and other waste products', e:'Red blood cells carry oxygen; plasma carries nutrients and waste.', s:'Biology · Circulatory System' },
+    { q:'What is a producer in a food web?', a:'A plant or alga that makes its own food using sunlight (photosynthesis). All food webs start with a producer.', e:'Grass, seaweed, oak trees — all producers.', s:'Biology · Ecosystems' },
+    { q:'What is a decomposer?', a:'Bacteria and fungi that break down dead organisms and return nutrients to the soil.', e:'Without decomposers, the world would fill up with dead things!', s:'Biology · Ecosystems' },
+    { q:'What happens to a prey animal\'s population if its predator disappears?', a:'The prey population would increase — because fewer animals are eating it.', e:'Everything in a food web is connected — change one thing and it affects others.', s:'Biology · Ecosystems' },
+    { q:'What is puberty?', a:'The time when the body changes from a child\'s body to an adult\'s, controlled by hormones. It happens to everyone at different ages.', e:'Usually starts between ages 8–14 in females and 9–14 in males.', s:'Biology · Puberty' },
+    { q:'Name THREE changes that happen to BOTH males and females during puberty', a:'Growth in height · Body hair · Skin changes (spots) · Stronger body odour · Emotional changes', e:'Everyone goes through puberty — at different times and speeds!', s:'Biology · Puberty' },
+  ],
+  chem: [
+    { q:'What is the difference between a physical change and a chemical change?', a:'Physical: no new substance made, usually reversible (e.g. melting). Chemical: a NEW substance is made, usually irreversible (e.g. burning).', e:'Key question: is a new substance made?', s:'Chemistry · Chemical Change' },
+    { q:'Give THREE signs that a chemical change has happened', a:'A gas is produced (bubbles) · A colour change · Heat or light is released · A solid forms in a liquid (precipitate)', e:'Think: burning, rusting, cooking — all are chemical changes.', s:'Chemistry · Chemical Change' },
+    { q:'How does filtration separate a mixture?', a:'The liquid passes through the filter paper. Insoluble solid particles are too big to pass through and are left behind on the paper.', e:'Used to separate sand from water.', s:'Chemistry · Separating Mixtures' },
+    { q:'How does evaporation separate a dissolved solid from a solution?', a:'The solution is heated — the liquid evaporates (turns to vapour), leaving the dissolved solid behind.', e:'Used to get salt back from salt water.', s:'Chemistry · Separating Mixtures' },
+    { q:'How are igneous rocks formed?', a:'When magma (underground) or lava (at the surface) cools and hardens. Slower cooling → larger crystals.', e:'Examples: granite (slow cooling), basalt (fast cooling).', s:'Chemistry · Rocks' },
+    { q:'How are sedimentary rocks formed?', a:'From layers of tiny particles (sediment) pressed and cemented together over millions of years. May contain fossils.', e:'Examples: limestone, sandstone, chalk.', s:'Chemistry · Rocks' },
+    { q:'How are metamorphic rocks formed?', a:'When existing rocks are changed by intense heat and/or pressure deep underground — but NOT melted.', e:'Marble comes from limestone. Slate comes from mudstone.', s:'Chemistry · Rocks' },
+    { q:'What is dissolving?', a:'When a solid (solute) mixes completely into a liquid (solvent) to make a solution. The solid isn\'t destroyed — its particles spread through the liquid.', e:'You can get the solid back by evaporation — dissolving is a physical change!', s:'Chemistry · Materials' },
+  ],
+  phys: [
+    { q:'What is the difference between mass and weight?', a:'Mass = the amount of matter in an object (measured in kg). Weight = the force of gravity on that object (measured in Newtons).', e:'Mass stays the same everywhere. Weight changes on different planets!', s:'Physics · Forces' },
+    { q:'What would happen to the weight of an astronaut on the Moon?', a:'Their weight would decrease (because gravity is weaker on the Moon). Their mass would stay exactly the same.', e:'On the Moon, gravity is about 1/6 of Earth\'s — so you\'d weigh much less!', s:'Physics · Forces' },
+    { q:'What do balanced forces mean for an object?', a:'The object either stays still or keeps moving at the same speed and direction — there is no change in movement.', e:'A book on a table: gravity down = normal force up → balanced → stays still.', s:'Physics · Forces' },
+    { q:'Why does a clay boat float when a clay ball sinks?', a:'Because floating depends on BOTH mass and shape. The boat shape spreads the clay, trapping air inside, which allows the water to provide enough upthrust to support it.', e:'A steel ship floats for the same reason — its hollow shape lets it displace lots of water.', s:'Physics · Forces' },
+    { q:'State the law of reflection', a:'Angle of incidence = angle of reflection. Both are measured from the normal (the line perpendicular to the mirror surface).', e:'Stand in front of a mirror — the light bouncing from your face to the mirror to your eye follows this law exactly.', s:'Physics · Light' },
+    { q:'What is refraction?', a:'The bending of light as it moves from one material to another (e.g. air to water). Light changes speed, which causes it to bend.', e:'A straw in a glass of water looks bent because of refraction at the air-water surface.', s:'Physics · Light' },
+    { q:'What is the difference between a conductor and an insulator?', a:'Conductor: allows electricity to flow through easily (most metals). Insulator: does NOT allow electricity to flow (plastic, rubber, wood).', e:'Wires are made of copper (conductor) covered in plastic (insulator) to keep us safe.', s:'Physics · Electricity' },
+    { q:'What do you need for electricity to flow in a circuit?', a:'A complete circuit — a continuous loop with no gaps. Plus an energy source (battery/cell).', e:'If you open a switch, you create a gap → the circuit breaks → electricity stops.', s:'Physics · Electricity' },
+  ],
+  earth: [
+    { q:'Name the 8 planets in order from the Sun', a:'Mercury · Venus · Earth · Mars · Jupiter · Saturn · Uranus · Neptune', e:'My Very Educated Mother Just Served Us Nachos — a helpful memory trick!', s:'Earth & Space · Solar System' },
+    { q:'What force keeps the planets in orbit around the Sun?', a:'Gravity — the Sun\'s enormous mass creates a very strong gravitational pull that keeps all the planets in their orbits.', e:'The same force keeps the Moon orbiting Earth!', s:'Earth & Space · Solar System' },
+    { q:'What is the difference between a planet and a moon?', a:'A planet orbits the Sun. A moon (or natural satellite) orbits a planet.', e:'Earth has 1 moon. Jupiter has over 90 moons!', s:'Earth & Space · Solar System' },
+    { q:'Does the Sun orbit the Earth, or does the Earth orbit the Sun?', a:'The Earth orbits the Sun — NOT the other way round. This heliocentric model was first proposed by Copernicus in 1543.', e:'Before Copernicus, most people believed the Sun, Moon and stars all orbited around the Earth (geocentric model).', s:'Earth & Space · Solar System' },
+  ],
+};
+
+let deck = []; let idx = 0; let flipped = false;
+function ld(name, btn) {
+  document.querySelectorAll('.dbtn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  deck = [...decks[name]];
+  idx = 0; flipped = false;
+  document.getElementById('fci').classList.remove('flipped');
+  uc();
+}
+function uc() {
+  if (!deck.length) return;
+  const c = deck[idx];
+  document.getElementById('fcq').textContent = c.q;
+  document.getElementById('fct2').textContent = c.s;
+  document.getElementById('fat').textContent = c.q;
+  document.getElementById('fab').textContent = c.a;
+  document.getElementById('fae').textContent = c.e;
+  document.getElementById('fcc').textContent = idx + 1;
+  document.getElementById('fct').textContent = deck.length;
+  document.getElementById('pf').style.width = ((idx + 1) / deck.length * 100) + '%';
+  document.getElementById('fp').disabled = idx === 0;
+  document.getElementById('fn').disabled = idx === deck.length - 1;
+  flipped = false;
+  document.getElementById('fci').classList.remove('flipped');
+}
+function flip() { flipped = !flipped; document.getElementById('fci').classList.toggle('flipped', flipped); }
+function nxt() { if (idx < deck.length - 1) { idx++; uc(); } }
+function prev() { if (idx > 0) { idx--; uc(); } }
+function shuf() {
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  idx = 0; uc();
+}
+ld('bio', document.querySelector('.dbtn'));
+</script>
+
+<div style="position:fixed;bottom:0;left:0;right:0;background:var(--green-dark);border-top:2px solid var(--yellow);padding:6px 16px;display:flex;align-items:center;justify-content:space-between;z-index:50;">
+  <div style="display:flex;align-items:center;gap:8px;">
+    <img src="data:image/jpeg;base64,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" alt="SAIS" style="height:22px;width:auto;border-radius:2px;opacity:0.9;">
+    <span style="font-family:'Nunito',sans-serif;font-size:0.68rem;color:rgba(255,255,255,0.6);font-weight:700;">Santo António International School</span>
+  </div>
+  <span style="font-family:'Nunito',sans-serif;font-size:0.65rem;color:rgba(255,255,255,0.4);">Science · Stage 6 · A1</span>
+</div>
+</body>
+</html>
